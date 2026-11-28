@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- rapp-static-api hotload player (STAGING, proposed 2026-11-27; reference instance: airaptr.github.io/prompt-lab).
+     Reads ONE static index (default api/v1/items.json) shaped as
+       {"items":[{"id":"...","title":"...","builds":[{"name":"...","url":"<commit-pinned raw url>","sha256":"..."}]}]}
+     For huge catalogs, point each item at its own record instead ({"id","title","record":"api/v1/items/<id>.json"}).
+     Flip: left/right = builds of an item, up/down = items. Fetch -> verify sha256 -> blob: URL -> one iframe.
+     Never iframe src to raw (text/plain); never cache-bust; prefetch neighbours. Deep link: #<id>/<build index>. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotload Player</title>
+<style>
+:root{--bg:#07070d;--ink:#f4f4f8;--glass:rgba(10,10,20,.72);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--bg);color:var(--ink);font:15px -apple-system,'Segoe UI',sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;align-items:center;padding:12px;background:linear-gradient(transparent,var(--glass));flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}
+#label{flex-basis:100%;text-align:center;font-size:13px;opacity:.8}
+</style></head><body>
+<iframe id="f" title="build" allow="autoplay; fullscreen; gamepad"></iframe>
+<div class="bar"><button id="u">▲</button><button id="l">◀</button><button id="r">▶</button><button id="d">▼</button><div id="label">Loading…</div></div>
+<script>
+(async () => {
+  const INDEX = new URLSearchParams(location.search).get('index') || 'api/v1/items.json';
+  const hex = async b => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b)), x => x.toString(16).padStart(2, '0')).join('');
+  const recs = new Map(), blobs = new Map();
+  const items = (await (await fetch(INDEX)).json()).items;
+  const rec = it => it.builds ? Promise.resolve(it) : (recs.get(it.id) || recs.set(it.id, fetch(it.record).then(r => r.json())).get(it.id));
+  const blob = b => blobs.get(b.sha256) || blobs.set(b.sha256, (async () => {
+    const buf = await (await fetch(b.url)).arrayBuffer();
+    if (await hex(buf) !== b.sha256) throw new Error('sha256 mismatch: refused');
+    return URL.createObjectURL(new Blob([buf], { type: 'text/html;charset=utf-8' }));
+  })()).get(b.sha256);
+  let i = 0, j = 0;
+  const m = location.hash.slice(1).split('/'); if (m[0]) { i = Math.max(0, items.findIndex(x => x.id === m[0])); j = +m[1] || 0; }
+  async function show() {
+    const r = await rec(items[i]); j = (j + r.builds.length) % r.builds.length; const b = r.builds[j];
+    label.textContent = `${r.title} · ${b.name} (${j + 1}/${r.builds.length}) · ${i + 1}/${items.length}`;
+    history.replaceState(null, '', `#${r.id}/${j}`);
+    try { f.src = await blob(b); } catch (e) { label.textContent = e.message; }
+    r.builds.forEach(x => blob(x).catch(() => {}));   // prefetch the other builds + neighbour items
+    [items[i - 1], items[i + 1]].filter(Boolean).forEach(n => rec(n).then(nr => blob(nr.builds[0])).catch(() => {}));
+  }
+  const go = (di, dj) => { i = Math.min(items.length - 1, Math.max(0, i + di)); j = di ? 0 : j + dj; show(); };
+  l.onclick = () => go(0, -1); r.onclick = () => go(0, 1); u.onclick = () => go(-1, 0); d.onclick = () => go(1, 0);
+  addEventListener('keydown', e => ({ ArrowLeft: () => go(0, -1), ArrowRight: () => go(0, 1), ArrowUp: () => go(-1, 0), ArrowDown: () => go(1, 0) })[e.key]?.());
+  show();
+})();
+</script></body></html>

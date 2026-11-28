@@ -40,14 +40,14 @@
       "emoji": "🎲",
       "title": "Wildcard",
       "blurb": "The strange stacks that shouldn't work but provably do. Go weird, stay real.",
-      "count": 12
+      "count": 13
     },
     {
       "slug": "play",
       "emoji": "🎮",
       "title": "Play",
       "blurb": "Games and toys — playable, no server: scan-to-join, pass-and-play, physics sandboxes, real-time fun.",
-      "count": 1
+      "count": 2
     },
     {
       "slug": "art",

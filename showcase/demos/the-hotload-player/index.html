@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hotload Player — The Library of Awesome</title>
+<link rel="stylesheet" href="../../lib/showcase.css">
+<style>#frame{width:100%;aspect-ratio:16/10;border:1px solid var(--line,#333);border-radius:10px;background:#000;margin-top:12px}</style>
+</head><body>
+<div class="wrap">
+  <p style="padding-top:18px"><a href="../../">← the Library of Awesome</a></p>
+  <div class="demo-head"><div class="emoji" id="emoji"></div><h1 id="title"></h1><p class="holy" id="holy"></p><div class="meta-row" id="meta"></div></div>
+  <div class="panel" id="live-panel">
+    <h2>Live — run it right now</h2>
+    <p style="margin:0 0 12px;color:var(--muted)">Pulls the newest prompt from a real instance (Prompt Lab), fetches one build from its raw-only data repo, checks the sha256, and plays it here. Press again to flip to the next AI's build.</p>
+    <button class="run" id="go">Stream a build</button>
+    <ul class="steps" id="steps"></ul>
+    <iframe id="frame" title="streamed build" allow="autoplay; fullscreen"></iframe>
+  </div>
+  <div class="panel"><h2>Why it's cool</h2><p>Pages has soft size limits; a raw-only data repo does not need Pages at all. The static API lists each build's commit-pinned raw URL and sha256, so the URL never changes and the bytes are proven before they run. Raw serves <code>text/plain</code>, so the player never points an iframe at raw: it fetches, verifies, wraps the bytes in a <code>blob:</code> URL and loads that. Neighbours are prefetched, so flips feel instant. Full player: <a href="https://airaptr.github.io/prompt-lab/">airaptr.github.io/prompt-lab</a>; generic copy: <a href="../../../template/hotload-player.html">template/hotload-player.html</a> (staging).</p></div>
+  <div class="panel"><h2>For agents 🤖</h2><p style="margin:0 0 8px;color:var(--muted)">Reusable pattern: <span id="scenario" class="mono" style="font-size:13px"></span></p>
+    <p class="mono" style="font-size:12px;color:var(--faint);margin:0">record: <a href="demo.json">demo.json</a> · powered by <span id="prim"></span></p></div>
+  <footer class="site">Part of <a href="../../">the Library of Awesome</a> · RAPP static-API stack.</footer>
+</div>
+<script type="module">
+const meta = await fetch('demo.json').then(r => r.json());
+for (const [id, v] of [['emoji', meta.emoji], ['title', meta.title], ['holy', meta.holy_shit], ['scenario', meta.agent_scenario], ['prim', meta.primitives.join(' ')]]) document.getElementById(id).textContent = v;
+document.getElementById('meta').innerHTML = `<span class="pill ${meta.status}">${meta.status}</span>` + meta.tags.map(t => `<span class="pill">#${t}</span>`).join('');
+const steps = document.getElementById('steps'), say = t => { const li = document.createElement('li'); li.textContent = t; steps.appendChild(li); };
+const API = meta.instance; let k = 0, ep = null;
+document.getElementById('go').onclick = async () => {
+  steps.innerHTML = '';
+  try {
+    if (!ep) { const idx = await fetch(API + 'api/v1/index.json').then(r => r.json()); say(`index: ${idx.summary.episodes} items, newest ${idx.last}`);
+      ep = await fetch(API + `api/v1/episodes/${idx.last}.json`).then(r => r.json()); }
+    const b = ep.builds[k++ % ep.builds.length]; say(`fetch ${b.name} from ${b.url.split('/').slice(2, 5).join('/')} (pinned commit)`);
+    const t0 = performance.now(); const buf = await fetch(b.url).then(r => r.arrayBuffer());
+    const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)), x => x.toString(16).padStart(2, '0')).join('');
+    if (h !== b.sha256) { say('REFUSED: sha256 mismatch'); return; }
+    say(`sha256 ${h.slice(0, 12)} matches · ${Math.round(buf.byteLength / 1024)} KB in ${Math.round(performance.now() - t0)} ms`);
+    document.getElementById('frame').src = URL.createObjectURL(new Blob([buf], { type: 'text/html' })); say('playing');
+  } catch (e) { say('error: ' + e.message); }
+};
+</script>
+</body></html>

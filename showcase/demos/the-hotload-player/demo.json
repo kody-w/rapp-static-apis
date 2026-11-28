@@ -1,0 +1,20 @@
+{
+  "slug": "the-hotload-player",
+  "channel": "play",
+  "rank": null,
+  "emoji": "🎞️",
+  "title": "The Hotload Player",
+  "tagline": "One static page flips through unlimited HTML builds streamed from a raw-only data repo, fingerprint-checked, no page loads.",
+  "holy_shit": "The Pages site stays a few hundred KB forever; the builds live in a repo with no Pages at all, and each flip is a verified fetch into one iframe.",
+  "status": "live",
+  "difficulty": "easy",
+  "tags": ["player", "hotload", "iframe", "content-addressed", "infinite-scale"],
+  "primitives": ["versions/<name>/<sha8>", "registry.json", "api/v1/*.json"],
+  "powered_by": "commit-pinned raw URLs + sha256 in the static API; fetch -> verify -> blob URL -> iframe",
+  "builds_on": ["the-page-that-proves-itself", "taste-the-weather"],
+  "weld": "Takes the verify-before-exec check (refuse on sha256 mismatch) and the static index, and turns them into a feed: left/right flips variants, up/down flips items, neighbours are prefetched so flips land in a few hundred ms.",
+  "agent_scenario": "When you (an agent) need: a browsable gallery of many self-contained HTML artifacts without hosting them on Pages or hitting Pages size limits.",
+  "author": "kody-w + claude-opus-5.5",
+  "created": "2026-11-27",
+  "instance": "https://airaptr.github.io/prompt-lab/"
+}

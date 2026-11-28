@@ -1,6 +1,6 @@
 {
   "schema": "rapp-showcase/1.0",
-  "count": 54,
+  "count": 56,
   "pages": "https://kody-w.github.io/rapp-static-apis/showcase",
   "raw": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase",
   "posts": [
@@ -786,6 +786,35 @@
       "weld": "Transplant the ECDSA generational chain from the-artifact-with-a-signed-bloodline (each generation's key signs the next's public key) and the AES-256-GCM RSL1 seal from broadcast-the-secret; weld point = the heir at the tip of the verified bloodline is the one whose passphrase opens the seal."
     },
     {
+      "slug": "the-hotload-player",
+      "channel": "play",
+      "rank": null,
+      "emoji": "🎞️",
+      "title": "The Hotload Player",
+      "tagline": "One static page flips through unlimited HTML builds streamed from a raw-only data repo, fingerprint-checked, no page loads.",
+      "status": "live",
+      "difficulty": "easy",
+      "tags": [
+        "player",
+        "hotload",
+        "iframe",
+        "content-addressed",
+        "infinite-scale"
+      ],
+      "primitives": [
+        "versions/<name>/<sha8>",
+        "registry.json",
+        "api/v1/*.json"
+      ],
+      "url": "demos/the-hotload-player/",
+      "data_url": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase/demos/the-hotload-player/demo.json",
+      "builds_on": [
+        "the-page-that-proves-itself",
+        "taste-the-weather"
+      ],
+      "weld": "Takes the verify-before-exec check (refuse on sha256 mismatch) and the static index, and turns them into a feed: left/right flips variants, up/down flips items, neighbours are prefetched so flips land in a few hundred ms."
+    },
+    {
       "slug": "the-immortal-ledger",
       "channel": "verify",
       "rank": null,
@@ -1234,6 +1263,37 @@
         "gravity-organ"
       ],
       "weld": "Transplants taste-the-weather's verify-before-exec live fetch pattern and gravity-organ's browser-only Web Audio canvas loop, then welds them so real coastal wind/wave values shape a quiet ambient soundscape."
+    },
+    {
+      "slug": "the-sovereign-city",
+      "channel": "wildcard",
+      "rank": null,
+      "emoji": "🧬",
+      "title": "WELD: The Sovereign City",
+      "tagline": "One hash-verified operator console that both watches and governs an autonomous economy: signed votes gate every sale and every verdict paints a console tile.",
+      "status": "live",
+      "difficulty": "hard",
+      "tags": [
+        "weld",
+        "governance",
+        "console",
+        "ledger",
+        "crypto"
+      ],
+      "primitives": [
+        "/resolver",
+        "/track",
+        "rapp-sealed/1.0",
+        "crypto.subtle",
+        "fetch"
+      ],
+      "url": "demos/the-sovereign-city/",
+      "data_url": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase/demos/the-sovereign-city/demo.json",
+      "builds_on": [
+        "the-democratic-market",
+        "the-command-center"
+      ],
+      "weld": "Transplant the Democratic Market's full signed-ballot → gated sale → sealed custody → permanent ledger flow into the Command Center's console shell, so governance verdicts and ledger heads render as verified tiles beside the live external feeds."
     },
     {
       "slug": "the-sovereign-handoff",

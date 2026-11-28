@@ -46,13 +46,13 @@
       "slug": "wildcard",
       "title": "Wildcard",
       "blurb": "The strange stacks that shouldn't work but provably do. Go weird, stay real.",
-      "count": 12
+      "count": 13
     },
     {
       "slug": "play",
       "title": "Play",
       "blurb": "Games and toys — playable, no server: scan-to-join, pass-and-play, physics sandboxes, real-time fun.",
-      "count": 1
+      "count": 2
     },
     {
       "slug": "art",
@@ -562,6 +562,25 @@
       "demo_url": "https://kody-w.github.io/rapp-static-apis/showcase/demos/the-heirloom/"
     },
     {
+      "slug": "the-hotload-player",
+      "channel": "play",
+      "title": "The Hotload Player",
+      "when_to_use": "When you (an agent) need: a browsable gallery of many self-contained HTML artifacts without hosting them on Pages or hitting Pages size limits.",
+      "primitives": [
+        "versions/<name>/<sha8>",
+        "registry.json",
+        "api/v1/*.json"
+      ],
+      "status": "live",
+      "builds_on": [
+        "the-page-that-proves-itself",
+        "taste-the-weather"
+      ],
+      "weld": "Takes the verify-before-exec check (refuse on sha256 mismatch) and the static index, and turns them into a feed: left/right flips variants, up/down flips items, neighbours are prefetched so flips land in a few hundred ms.",
+      "data_url": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase/demos/the-hotload-player/demo.json",
+      "demo_url": "https://kody-w.github.io/rapp-static-apis/showcase/demos/the-hotload-player/"
+    },
+    {
       "slug": "the-immortal-ledger",
       "channel": "verify",
       "title": "WELD: The Immortal Ledger",
@@ -844,6 +863,27 @@
       "weld": "Transplants taste-the-weather's verify-before-exec live fetch pattern and gravity-organ's browser-only Web Audio canvas loop, then welds them so real coastal wind/wave values shape a quiet ambient soundscape.",
       "data_url": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase/demos/the-sound-of-far-away/demo.json",
       "demo_url": "https://kody-w.github.io/rapp-static-apis/showcase/demos/the-sound-of-far-away/"
+    },
+    {
+      "slug": "the-sovereign-city",
+      "channel": "wildcard",
+      "title": "WELD: The Sovereign City",
+      "when_to_use": "When you (an agent) need: one zero-backend console that simultaneously verifies external feeds and runs a democratically governed, notarized economy whose every verdict and sale is replayable from an append-only ledger.",
+      "primitives": [
+        "/resolver",
+        "/track",
+        "rapp-sealed/1.0",
+        "crypto.subtle",
+        "fetch"
+      ],
+      "status": "live",
+      "builds_on": [
+        "the-democratic-market",
+        "the-command-center"
+      ],
+      "weld": "Transplant the Democratic Market's full signed-ballot → gated sale → sealed custody → permanent ledger flow into the Command Center's console shell, so governance verdicts and ledger heads render as verified tiles beside the live external feeds.",
+      "data_url": "https://raw.githubusercontent.com/kody-w/rapp-static-apis/main/showcase/demos/the-sovereign-city/demo.json",
+      "demo_url": "https://kody-w.github.io/rapp-static-apis/showcase/demos/the-sovereign-city/"
     },
     {
       "slug": "the-sovereign-handoff",
